@@ -1,0 +1,56 @@
+{
+  "service": "JioTV",
+  "officialWebsite": "https://www.jiotv.com/",
+  "officialHelp": "https://www.jio.com/help/faq/jioapps/jiotv/",
+  "publishedFacts": {
+    "channelCount": "Jio's current FAQ describes JioTV as offering 1000+ live TV channels.",
+    "languageAvailability": [
+      "Hindi",
+      "Assamese",
+      "Bengali",
+      "Bhojpuri",
+      "Gujarati",
+      "Kannada",
+      "Malayalam",
+      "Marathi",
+      "Nepali",
+      "Odia",
+      "Punjabi",
+      "Tamil",
+      "Telugu",
+      "Urdu",
+      "English"
+    ],
+    "contentTypes": [
+      "News",
+      "Sports",
+      "Entertainment",
+      "Music",
+      "Regional",
+      "Kids",
+      "Movies"
+    ],
+    "note": "The channel count and lineup can change. The public FAQ does not provide a complete downloadable M3U-compatible channel list."
+  },
+  "access": {
+    "method": "Use the official JioTV app or website and sign in through Jio's supported account flow.",
+    "terms": "JioTV content is licensed for private personal viewing through JioTV on authorized devices. The terms restrict scraping, stream capture, redistribution, retransmission, and access by other means.",
+    "doNotStore": [
+      "OTP",
+      "Jio account credentials",
+      "service IDs",
+      "session cookies",
+      "private API tokens",
+      "DRM-protected stream URLs"
+    ]
+  },
+  "bridgePolicy": {
+    "m3u": "Only include direct stream URLs that the broadcaster/provider makes publicly available for redistribution or that the repository owner has explicit permission to redistribute.",
+    "protectedChannels": "Do not copy authenticated JioTV playback URLs into this public M3U or attempt to bypass DRM or app restrictions.",
+    "alternative": "Keep a link to the official JioTV service in project documentation; this does not make JioTV channels playable inside SS IPTV."
+  },
+  "sourceNotes": [
+    "Jio Help & Support FAQ: https://www.jio.com/help/faq/jioapps/jiotv/",
+    "JioTV Premium Plan Terms & Conditions: https://www.jio.com/jcms/en-in/jiotv-premium-plan-recharge-terms-and-conditions/"
+  ]
+}
