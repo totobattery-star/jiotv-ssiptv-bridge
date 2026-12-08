@@ -51,3 +51,17 @@ Edit `config/settings.json` to change the bind address or port. Default is `0.0.
 
 ## License
 No license has been added yet. All rights to third-party streams remain with their respective owners.
+
+## Official Indian channel directory
+
+The repository includes `catalog/official-channel-directory.json`, a directory of Doordarshan's 35 satellite channels and 17 nationally listed Akashvani services, based on the official Prasar Bharati and Akashvani directories.
+
+Official sources:
+- Doordarshan channel directory: https://prasarbharati.gov.in/en/dd-channels/
+- WAVES (Prasar Bharati live TV/radio platform): https://prasarbharati.gov.in/en/waves/
+- Akashvani live radio directory: https://akashvani.gov.in/radio/live.php
+- Prasar Bharati AIR streaming information: https://prasarbharati.gov.in/en/livestreaming-services/
+
+The M3U currently includes the verified DD News official YouTube live page as an initial test entry. This is a broadcaster web live page, not a raw HLS stream, so SS IPTV playback is not guaranteed. Additional channels will be added only when a direct public stream is published by the broadcaster or its redistribution is expressly authorized.
+
+JioTV subscriber-only channels are not copied into this playlist. Use Jio's official app/service for channels whose streams are protected or restricted to its authenticated service.
