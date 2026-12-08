@@ -65,3 +65,13 @@ Official sources:
 The M3U currently includes the verified DD News official YouTube live page as an initial test entry. This is a broadcaster web live page, not a raw HLS stream, so SS IPTV playback is not guaranteed. Additional channels will be added only when a direct public stream is published by the broadcaster or its redistribution is expressly authorized.
 
 JioTV subscriber-only channels are not copied into this playlist. Use Jio's official app/service for channels whose streams are protected or restricted to its authenticated service.
+
+## JioTV channel availability
+
+Jio's official help page currently describes JioTV as offering 1000+ live TV channels across multiple languages. The published FAQ does not provide a complete downloadable M3U-compatible channel lineup; channel availability can change. See the official service at https://www.jiotv.com/ and Jio's FAQ at https://www.jio.com/help/faq/jioapps/jiotv/.
+
+A researched summary of Jio's published service information is stored in `catalog/jiotv-official-service.json`. It is a reference directory, not a list of playable JioTV stream URLs.
+
+Jio's terms license content for private personal viewing through JioTV and restrict scraping, stream capture, redistribution, retransmission, and accessing content by other means. Therefore this repository will not copy authenticated JioTV stream URLs, session tokens, cookies, private APIs, or DRM-protected streams into its M3U. Having a Jio SIM or making this repository private does not grant redistribution rights.
+
+For JioTV channels, use the official JioTV app or website. For SS IPTV, the playlist will contain only independently published public streams or streams for which redistribution permission is available.
