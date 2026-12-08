@@ -79,3 +79,9 @@ For JioTV channels, use the official JioTV app or website. For SS IPTV, the play
 ## Sign in to JioTV
 
 See [docs/jiotv-official-login-guide.md](docs/jiotv-official-login-guide.md) for the official JioTV sign-in steps and important security/licensing limits. Enter your Jio number and OTP only on Jio's official app or website. The bridge does not accept OTPs or extract JioTV playback sessions, and a successful sign-in does not create an SS IPTV M3U feed.
+
+## Official LG TV alternative: WAVES
+
+Prasar Bharati says its WAVES service is available on LGTV and includes 35 Doordarshan channels, 40+ Akashvani radio channels, and 40+ additional TV channels across news, entertainment, movies, music and devotional categories. Check the official WAVES service on your LG TV model and region: https://wavespb.com/ and https://prasarbharati.gov.in/en/waves/.
+
+WAVES is an independent official service, not a JioTV login bridge and not an SS IPTV M3U URL. It is a practical way to watch a broader official lineup directly on supported LG TVs without extracting protected streams.
