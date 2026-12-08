@@ -75,3 +75,7 @@ A researched summary of Jio's published service information is stored in `catalo
 Jio's terms license content for private personal viewing through JioTV and restrict scraping, stream capture, redistribution, retransmission, and accessing content by other means. Therefore this repository will not copy authenticated JioTV stream URLs, session tokens, cookies, private APIs, or DRM-protected streams into its M3U. Having a Jio SIM or making this repository private does not grant redistribution rights.
 
 For JioTV channels, use the official JioTV app or website. For SS IPTV, the playlist will contain only independently published public streams or streams for which redistribution permission is available.
+
+## Sign in to JioTV
+
+See [docs/jiotv-official-login-guide.md](docs/jiotv-official-login-guide.md) for the official JioTV sign-in steps and important security/licensing limits. Enter your Jio number and OTP only on Jio's official app or website. The bridge does not accept OTPs or extract JioTV playback sessions, and a successful sign-in does not create an SS IPTV M3U feed.
