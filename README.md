@@ -85,3 +85,17 @@ See [docs/jiotv-official-login-guide.md](docs/jiotv-official-login-guide.md) for
 Prasar Bharati says its WAVES service is available on LGTV and includes 35 Doordarshan channels, 40+ Akashvani radio channels, and 40+ additional TV channels across news, entertainment, movies, music and devotional categories. Check the official WAVES service on your LG TV model and region: https://wavespb.com/ and https://prasarbharati.gov.in/en/waves/.
 
 WAVES is an independent official service, not a JioTV login bridge and not an SS IPTV M3U URL. It is a practical way to watch a broader official lineup directly on supported LG TVs without extracting protected streams.
+
+## Import an authorized M3U / M3U8 playlist
+
+You can merge a playlist supplied by your broadcaster/provider, or one you have explicit permission to use and redistribute, without replacing existing channels.
+
+1. Save the authorized entries in `playlists/import.m3u` (keep `#EXTM3U` as the first line; each entry must have `#EXTINF` followed by an HTTPS stream URL).
+2. Run:
+   ```sh
+   python scripts/merge_authorized_playlist.py
+   ```
+3. The script adds new HTTPS entries and skips duplicate URLs. It does not delete existing entries.
+4. Restart the bridge if it is running, then refresh the playlist in SS IPTV.
+
+This importer reads a local file only. It does not harvest GitHub playlists, access Stalker/Ministra portals, collect MAC addresses or passwords, or bypass provider authentication/DRM. If your provider offers an official M3U URL or export for your subscription, use that export and follow the provider's terms. Do not paste OTPs, passwords, MAC credentials, cookies, or session tokens into public GitHub files.
