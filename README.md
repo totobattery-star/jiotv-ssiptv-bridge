@@ -114,3 +114,18 @@ Sources listed:
 For SS IPTV, add these as separate external playlists in Settings → Content → External playlists → Add. Start with the publisher's Verified list or a country-specific subset to reduce loading time and avoid dead links. These are third-party sources and may contain streams unavailable in your region or incompatible with your TV.
 
 This project does not mirror or repackage protected pay-TV, JioTV authenticated streams, Stalker/Ministra portal credentials, private session URLs, or DRM-protected channels.
+
+## Combined SS IPTV playlist
+
+The main `playlists/playlist.m3u` now combines the HTTPS entries imported from:
+- Nexonic IPTV All: 4,484 entries
+- IPTV-org All: 5,488 additional unique entries
+- Total after URL de-duplication: 9,973 entries (including the existing DD News entry)
+
+The merge retained the source attribution in `tvg-source`, skipped duplicate URLs, limited imports to HTTPS, and excluded URLs whose query strings contain common credential/session-token parameter names. This is not a live health check, legal clearance for each underlying broadcast, or a guarantee of playback in every country/device. Source playlist links and details are recorded in `catalog/external-playlist-sources.json`.
+
+Two other requested sources are listed as separate external playlists rather than mirrored into this repository:
+- Legal Free IPTV Live: https://biskyt.github.io/legalFreeIPTVplaylist/live.m3u (publisher documents owner permissions per entry; the generated playlist could not be retrieved via the connected GitHub file source during this update).
+- Free-TV IPTV: https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8 (kept external because no explicit data redistribution licence was located in its repository).
+
+To use those additional two collections, add them as separate External playlists in SS IPTV. Do not assume that a public URL authorizes redistribution of the underlying broadcast.
