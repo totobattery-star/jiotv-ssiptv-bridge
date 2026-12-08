@@ -1,0 +1,38 @@
+{
+  "title": "External public IPTV playlist sources",
+  "checkedDate": "2026-12-08",
+  "policy": "Directory only. Each source remains hosted and maintained by its original publisher. Publicly reachable does not automatically mean licensed for redistribution; verify channel rights, provider terms, country restrictions and SS IPTV compatibility before use.",
+  "sources": [
+    {
+      "name": "Nexonic IPTV — All",
+      "playlistUrl": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/all.m3u",
+      "verifiedPlaylistUrl": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/verified.m3u",
+      "description": "Publisher reports 4,594 channels across 162 countries and 93 languages, with an automatically checked verified list. Publisher describes its sources as openly licensed and broadcaster-published.",
+      "publisher": "https://github.com/nexonic-technologies/nexonic-iptv",
+      "note": "Third-party playlist; not copied into this repository. Test on SS IPTV and review publisher's licensing evidence."
+    },
+    {
+      "name": "legalFreeIPTVplaylist — Live",
+      "playlistUrl": "https://biskyt.github.io/legalFreeIPTVplaylist/live.m3u",
+      "description": "Publisher says it includes streams their owners make freely available and provides a reason for each entry.",
+      "publisher": "https://github.com/biskyt/legalFreeIPTVplaylist",
+      "note": "Third-party playlist; not copied into this repository."
+    },
+    {
+      "name": "Free-TV IPTV",
+      "playlistUrl": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
+      "description": "Curated free-TV playlist; its project states that it only includes channels officially provided for free and excludes paid channels.",
+      "publisher": "https://github.com/Free-TV/IPTV",
+      "note": "Third-party playlist; not copied into this repository."
+    },
+    {
+      "name": "iptv-org — All",
+      "playlistUrl": "https://iptv-org.github.io/iptv/index.m3u",
+      "description": "Large collection of publicly available IPTV stream links from around the world.",
+      "publisher": "https://github.com/iptv-org/iptv",
+      "note": "Public availability is not a blanket redistribution licence. Check each channel's rights and local availability; this project does not certify every stream."
+    }
+  ],
+  "compatibility": "SS IPTV accepts external playlists in Extended M3U format. Large lists may load slowly or exceed TV memory. Prefer verified/country-specific subsets where possible.",
+  "noGo": "This project does not aggregate protected pay-TV, JioTV authenticated streams, Stalker/Ministra portal credentials, private session URLs, or DRM-protected channels."
+}
