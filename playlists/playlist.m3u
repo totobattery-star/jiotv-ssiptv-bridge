@@ -1,2 +1,5 @@
 #EXTM3U
-# Add only public/free-to-air streams or streams you are authorized to use.
+# Official broadcaster live pages. These are web live-page URLs, not guaranteed raw HLS streams.
+# SS IPTV compatibility depends on its YouTube/web playback support and broadcaster settings.
+#EXTINF:-1 tvg-id="DDNews.in" tvg-name="DD News" group-title="India | Public News",DD News (official live page)
+https://www.youtube.com/@DDnews/live
