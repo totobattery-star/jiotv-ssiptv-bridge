@@ -99,3 +99,18 @@ You can merge a playlist supplied by your broadcaster/provider, or one you have 
 4. Restart the bridge if it is running, then refresh the playlist in SS IPTV.
 
 This importer reads a local file only. It does not harvest GitHub playlists, access Stalker/Ministra portals, collect MAC addresses or passwords, or bypass provider authentication/DRM. If your provider offers an official M3U URL or export for your subscription, use that export and follow the provider's terms. Do not paste OTPs, passwords, MAC credentials, cookies, or session tokens into public GitHub files.
+
+## Large external playlist collections
+
+This repository now keeps a directory of external playlist providers in `catalog/external-playlist-sources.json`. The playlists remain hosted by their original maintainers; they are not copied or mirrored here. Publicly reachable does not automatically mean every entry is licensed for redistribution.
+
+Sources listed:
+- Nexonic IPTV All (publisher reports 4,594 channels): https://nexonic-technologies.github.io/nexonic-iptv/playlists/all.m3u
+- Nexonic IPTV Verified: https://nexonic-technologies.github.io/nexonic-iptv/playlists/verified.m3u
+- legalFreeIPTVplaylist Live: https://biskyt.github.io/legalFreeIPTVplaylist/live.m3u
+- Free-TV IPTV: https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8
+- iptv-org All: https://iptv-org.github.io/iptv/index.m3u
+
+For SS IPTV, add these as separate external playlists in Settings → Content → External playlists → Add. Start with the publisher's Verified list or a country-specific subset to reduce loading time and avoid dead links. These are third-party sources and may contain streams unavailable in your region or incompatible with your TV.
+
+This project does not mirror or repackage protected pay-TV, JioTV authenticated streams, Stalker/Ministra portal credentials, private session URLs, or DRM-protected channels.
