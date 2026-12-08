@@ -1,0 +1,53 @@
+# JioTV–SS IPTV Bridge (Local M3U Server)
+
+A small Python HTTP server for serving a playlist you own or are authorized to use to LG webOS SS IPTV over your home Wi-Fi.
+
+> **Important:** This project does not log in to JioTV, extract private APIs/tokens, bypass DRM, or provide paid-channel streams. A Kodi add-on is not an SS IPTV playlist. Add only public/free-to-air streams or stream URLs you are independently authorized to use.
+
+## What it does
+- Serves `playlists/playlist.m3u` over your local network.
+- Keeps the playlist editable as a normal M3U file.
+- Does not modify your separate `ssiptv-playlist` GitHub project.
+- Does not require third-party Python packages.
+
+## Android / Termux setup
+1. Install Termux from its official F-Droid or GitHub distribution.
+2. In Termux, install Git and Python:
+   ```sh
+   pkg update -y && pkg upgrade -y
+   pkg install -y git python
+   ```
+3. Clone this repository:
+   ```sh
+   git clone https://github.com/totobattery-star/jiotv-ssiptv-bridge.git
+   cd jiotv-ssiptv-bridge
+   ```
+4. Add your authorized channels to `playlists/playlist.m3u`. Keep the first line as `#EXTM3U`. Each entry normally has an `#EXTINF` line followed by its stream URL.
+5. Start the server:
+   ```sh
+   chmod +x scripts/*.sh
+   ./scripts/start.sh
+   ```
+
+## Find the phone's Wi-Fi IP
+In another Termux session run:
+```sh
+ip route get 1.1.1.1
+```
+Look for the address after `src`. On the TV, enter:
+```
+http://PHONE_IP:8080/playlist.m3u
+```
+Replace `PHONE_IP` with the phone's current Wi-Fi IP. Phone and TV must be on the same Wi-Fi network. Keep Termux and the server running while using the playlist.
+
+## Configuration
+Edit `config/settings.json` to change the bind address or port. Default is `0.0.0.0:8080`. The server serves only the playlist file and a small health endpoint at `/health`.
+
+## Limitations
+- This is a local-LAN server, not a permanent public URL. It stops when Termux/server stops, the phone sleeps aggressively, or the phone leaves Wi-Fi.
+- Your phone's IP may change after reconnecting.
+- Do not put passwords, OTPs, session cookies, or private account tokens in this repository or playlist.
+- Stream availability and SS IPTV compatibility depend on the stream provider. This project does not test or guarantee third-party streams.
+
+## License
+No license has been added yet. All rights to third-party streams remain with their respective owners.
