@@ -1,0 +1,4 @@
+#EXTM3U
+# Paste only M3U entries supplied by a broadcaster/provider for public use,
+# or streams you have explicit permission to use and redistribute.
+# Each channel needs an #EXTINF line followed by its HTTPS stream URL.
