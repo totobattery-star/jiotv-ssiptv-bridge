@@ -52,5 +52,17 @@
   "sourceNotes": [
     "Jio Help & Support FAQ: https://www.jio.com/help/faq/jioapps/jiotv/",
     "JioTV Premium Plan Terms & Conditions: https://www.jio.com/jcms/en-in/jiotv-premium-plan-recharge-terms-and-conditions/"
-  ]
+  ],
+  "alternatives": {
+    "name": "WAVES by Prasar Bharati",
+    "url": "https://wavespb.com/",
+    "officialInfo": "https://prasarbharati.gov.in/en/waves/",
+    "lgWebOSSupport": "Prasar Bharati lists LGTV among supported WAVES platforms.",
+    "publishedLineup": {
+      "doordarshan": "35 national and regional DD channels",
+      "akashvani": "40+ national and regional radio channels",
+      "otherTv": "40+ additional TV channels across news, entertainment, movies, music and devotional categories"
+    },
+    "note": "WAVES is a separate official service, not a JioTV login method and not an SS IPTV M3U endpoint. Install/use the official WAVES app on a supported LG TV if available for your model and region."
+  }
 }
