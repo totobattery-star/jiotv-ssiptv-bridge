@@ -1,17 +1,26 @@
 #!/usr/bin/env python3
-"""Fetch an M3U playlist using a subscriber's own Xtream Codes account.
+"""Fetch a subscriber-authorized Xtream M3U playlist locally.
 
-Credentials are prompted interactively and are not saved by this script.
-The returned playlist is written to a git-ignored local file.
+Credentials are prompted interactively and are never written to disk.
+The resulting account-specific playlist is git-ignored.
 """
 from getpass import getpass
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit, urlencode
 from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
+import json
+import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "playlists" / "provider-private.m3u"
+UA = "LocalM3UBridge/1.1"
+
+
+def request_bytes(url, accept="*/*"):
+    req = Request(url, headers={"User-Agent": UA, "Accept": accept})
+    with urlopen(req, timeout=35) as response:
+        return response.status, response.read(50 * 1024 * 1024 + 1)
 
 
 def main():
@@ -19,37 +28,53 @@ def main():
     parsed = urlsplit(base)
     if parsed.scheme not in ("http", "https") or not parsed.netloc or parsed.username or parsed.password:
         raise SystemExit("Enter a valid http(s) server URL without embedded credentials.")
-    base_url = urlunsplit((parsed.scheme, parsed.netloc, parsed.path.rstrip("/"), "", ""))
+    root = urlunsplit((parsed.scheme, parsed.netloc, parsed.path.rstrip("/"), "", ""))
     username = input("Xtream username: ").strip()
     password = getpass("Xtream password (hidden): ")
     if not username or not password:
         raise SystemExit("Username and password are required.")
 
-    query = urlencode({"username": username, "password": password, "type": "m3u_plus", "output": "ts"})
-    url = base_url + "/get.php?" + query
-    request = Request(url, headers={"User-Agent": "LocalM3UBridge/1.0", "Accept": "audio/x-mpegurl,*/*"})
+    auth_query = urlencode({"username": username, "password": password})
+    print("Checking the provider's standard Xtream account endpoint...")
     try:
-        with urlopen(request, timeout=45) as response:
-            data = response.read(50 * 1024 * 1024 + 1)
+        status, account_data = request_bytes(root + "/player_api.php?" + auth_query, "application/json,*/*")
     except HTTPError as exc:
-        raise SystemExit(f"Provider returned HTTP {exc.code}. Check server address and subscription details.")
+        if exc.code == 404:
+            raise SystemExit("HTTP 404 from /player_api.php. This server address/path does not expose the standard Xtream API. Ask your provider for the exact Xtream server URL including port/path or its official M3U export URL.")
+        raise SystemExit(f"Account endpoint returned HTTP {exc.code}.")
     except (URLError, TimeoutError) as exc:
         raise SystemExit(f"Could not reach provider: {exc}")
 
+    if len(account_data) > 50 * 1024 * 1024:
+        raise SystemExit("Unexpectedly large account response.")
+    try:
+        account = json.loads(account_data.decode("utf-8-sig", errors="replace"))
+    except (ValueError, UnicodeDecodeError):
+        raise SystemExit("The account endpoint did not return Xtream JSON. Ask the provider for its exact Xtream server URL.")
+    user_info = account.get("user_info", {}) if isinstance(account, dict) else {}
+    if user_info.get("auth") in (0, "0", False):
+        raise SystemExit("The Xtream endpoint responded, but rejected authentication. Verify the credentials with the provider.")
+    print("Xtream account endpoint responded. Requesting the M3U export...")
+
+    playlist_query = urlencode({"username": username, "password": password, "type": "m3u_plus", "output": "ts"})
+    try:
+        _, data = request_bytes(root + "/get.php?" + playlist_query, "audio/x-mpegurl,application/vnd.apple.mpegurl,*/*")
+    except HTTPError as exc:
+        raise SystemExit(f"HTTP {exc.code} from /get.php although the account endpoint responded. Ask the provider for the supported M3U export path/format; this script will not guess private API routes.")
+    except (URLError, TimeoutError) as exc:
+        raise SystemExit(f"Playlist request failed: {exc}")
+
     if len(data) > 50 * 1024 * 1024:
         raise SystemExit("Playlist exceeds the 50 MB safety limit.")
-    text = data.decode("utf-8-sig", errors="replace")
-    if not text.lstrip().startswith("#EXTM3U"):
-        preview = text[:180].replace("\\n", " ")
-        raise SystemExit("Provider did not return an M3U playlist. Check the URL/credentials or ask provider for its official M3U export. Response starts: " + preview)
-
+    playlist = data.decode("utf-8-sig", errors="replace")
+    if not playlist.lstrip().startswith("#EXTM3U"):
+        raise SystemExit("The provider response was not an M3U playlist. Ask for the official M3U export URL.")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(text, encoding="utf-8")
-    count = sum(1 for line in text.splitlines() if line.startswith("#EXTINF:"))
-    print(f"Saved private provider playlist locally: {OUTPUT}")
+    OUTPUT.write_text(playlist, encoding="utf-8")
+    count = sum(line.startswith("#EXTINF:") for line in playlist.splitlines())
+    print(f"Saved private playlist locally: {OUTPUT}")
     print(f"Channel entries: {count}")
-    print("Credentials were not saved separately. Keep this file private; stream URLs may contain account credentials.")
-    print("Do not upload this file to GitHub or share its contents.")
+    print("Do not upload or share this file; its stream URLs may contain account credentials.")
 
 
 if __name__ == "__main__":
