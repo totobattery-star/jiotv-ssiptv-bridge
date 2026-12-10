@@ -129,3 +129,9 @@ Two other requested sources are listed as separate external playlists rather tha
 - Free-TV IPTV: https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8 (kept external because no explicit data redistribution licence was located in its repository).
 
 To use those additional two collections, add them as separate External playlists in SS IPTV. Do not assume that a public URL authorizes redistribution of the underlying broadcast.
+
+## Private Xtream Codes subscription (local Termux only)
+
+For a provider account you are authorized to use, run `python scripts/fetch_provider_playlist.py`. The script prompts for the provider URL, username, and a hidden password prompt; it does not save the password separately. It saves the returned M3U to `playlists/provider-private.m3u`, which is ignored by Git.
+
+Start the bridge and use `http://PHONE_IP:8080/provider.m3u` in SS IPTV. This endpoint is available only while the Termux server is running and your TV and phone are on the same trusted Wi-Fi network. The local HTTP endpoint has no separate password protection; do not use it on public/shared Wi-Fi. The playlist may contain account-bearing stream URLs, so do not upload, publish, or share it. Provider endpoint formats vary; if the standard `/get.php?username=...&password=...&type=m3u_plus&output=ts` request is rejected, ask the provider for its official M3U export details. This tool does not bypass subscriptions, DRM, or provider access controls.
