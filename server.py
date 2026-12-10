@@ -76,6 +76,8 @@ def main():
     server = ThreadingHTTPServer((host, port), Handler)
     print(f"Serving {PLAYLIST_FILE}")
     print(f"Playlist: http://PHONE_IP:{port}/playlist.m3u")
+    if (ROOT / "playlists" / "provider-private.m3u").exists():
+        print(f"Private provider playlist: http://PHONE_IP:{port}/provider.m3u")
     print(f"Health:   http://PHONE_IP:{port}/health")
     print("Press Ctrl+C to stop.")
     try:
