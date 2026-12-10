@@ -40,14 +40,18 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(body)
             return
 
-        if self.path not in ("/", "/playlist.m3u"):
+        if self.path in ("/", "/playlist.m3u"):
+            playlist_path = PLAYLIST_FILE
+        elif self.path == "/provider.m3u":
+            playlist_path = ROOT / "playlists" / "provider-private.m3u"
+        else:
             self.send_error(404, "Not found")
             return
 
         try:
-            body = PLAYLIST_FILE.read_bytes()
+            body = playlist_path.read_bytes()
         except OSError:
-            self.send_error(500, "Playlist file is missing or unreadable")
+            self.send_error(404 if not playlist_path.exists() else 500, "Playlist file is missing or unreadable")
             return
 
         if not body.lstrip().startswith(b"#EXTM3U"):
